@@ -2121,7 +2121,7 @@ class HSTv8Hyper(nn.Module):
         if self.mode != 'chunk':
             raise RuntimeError("Context injection is only supported in 'chunk' mode.")
 
-        device = self.token_embedding.weight.device
+        device = self.token_embedding.embed.weight.device
 
         # 1. Encode context blocks
         encoded_context = {pos: self.encode_context_block(tokens.to(device)) 

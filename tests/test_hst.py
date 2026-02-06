@@ -8,7 +8,7 @@ class TestHSTInitialization:
     def test_default_initialization(self):
         """Test HST initializes with default parameters."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST()
             assert model is not None
         except ImportError:
@@ -17,7 +17,7 @@ class TestHSTInitialization:
     def test_custom_initialization(self):
         """Test HST initializes with custom parameters."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST(
                 lattice_levels=6,
                 sequence_length=200,
@@ -31,7 +31,7 @@ class TestHSTInitialization:
     def test_invalid_lattice_levels(self):
         """Test that invalid lattice levels raise error."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             with pytest.raises((ValueError, AssertionError)):
                 HST(lattice_levels=0)
         except ImportError:
@@ -44,7 +44,7 @@ class TestHSTForward:
     def test_forward_pass_basic(self):
         """Test basic forward pass."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST(
@@ -63,7 +63,7 @@ class TestHSTForward:
     def test_forward_pass_different_batch_sizes(self):
         """Test forward pass with different batch sizes."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST(
@@ -81,7 +81,7 @@ class TestHSTForward:
     def test_dimension_mismatch(self):
         """Test that dimension mismatch raises error."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST(feature_dim=32)
@@ -101,7 +101,7 @@ class TestLatticeStructure:
     def test_get_lattice_structure(self):
         """Test retrieving lattice structure."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST(lattice_levels=4)
             lattice = model.get_lattice_structure()
 
@@ -113,7 +113,7 @@ class TestLatticeStructure:
     def test_get_lattice_info(self):
         """Test retrieving lattice information."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST(lattice_levels=4)
             info = model.get_lattice_info()
 
@@ -129,7 +129,7 @@ class TestHarmonicPredictor:
     def test_harmonic_components(self):
         """Test that harmonic components are processed."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST(harmonic_components=8)
             assert model is not None
         except ImportError:
@@ -142,7 +142,7 @@ class TestEdgeCases:
     def test_very_short_sequence(self):
         """Test with very short sequences."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST(sequence_length=10)
@@ -156,7 +156,7 @@ class TestEdgeCases:
     def test_very_long_sequence(self):
         """Test with very long sequences."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST(sequence_length=1000)
@@ -170,7 +170,7 @@ class TestEdgeCases:
     def test_single_sample_batch(self):
         """Test with batch size of 1."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             import torch
 
             model = HST()
@@ -189,7 +189,7 @@ class TestModelParameters:
     def test_dropout_rate(self):
         """Test dropout rate parameter."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
             model = HST(dropout_rate=0.5)
             assert model is not None
         except ImportError:
@@ -198,7 +198,7 @@ class TestModelParameters:
     def test_activation_functions(self):
         """Test different activation functions."""
         try:
-            from hst_v8_2 import HST
+            from hst import HST
 
             for activation in ['relu', 'tanh', 'sigmoid']:
                 try:
